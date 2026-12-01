@@ -20,6 +20,11 @@ def validate_entry(text):
     """Competition gate: the entry must be 1-80 characters."""
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("entry must be 1-80 chars, got %d" % len(text))
+    # A fortune lands as one complete sentence with a turn in it.
+    if not text.endswith("."):
+        raise ValueError("fortune must end with a full stop")
+    if len(text.split()) < 5:
+        raise ValueError("fortune must be at least 5 words")
     return text
 
 
